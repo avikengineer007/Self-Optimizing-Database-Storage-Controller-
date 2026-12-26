@@ -1,0 +1,18 @@
+# NOTE: On a single physical host disk, these tablespaces map to directories on the
+# same disk and are NOT separate hardware tiers. Do not claim hardware speed gains.
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: storage_ctrl_pg
+    environment:
+      POSTGRES_DB: storage_ctrl
+      POSTGRES_USER: pg_admin
+      POSTGRES_PASSWORD: pg_admin_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    command: >
+      bash -c "mkdir -p /var/lib/postgresql/ts_nvme /var/lib/postgresql/ts_ssd /var/lib/postgresql/ts_hdd &&
+               chown -R postgres:postgres /var/lib/postgresql/ts_* &&
+               docker-entrypoint.sh postgres"

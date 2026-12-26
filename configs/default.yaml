@@ -1,0 +1,50 @@
+seed: 42
+
+tiers:
+  nvme:
+    name: nvme
+    read_latency_ms: 0.12
+    write_latency_ms: 0.18
+    throughput_mb_s: 3500.0
+    capacity_gb: 20.0
+    cost_per_gb_month: 0.25
+  ssd:
+    name: ssd
+    read_latency_ms: 0.65
+    write_latency_ms: 1.10
+    throughput_mb_s: 550.0
+    capacity_gb: 60.0
+    cost_per_gb_month: 0.10
+  hdd:
+    name: hdd
+    read_latency_ms: 8.50
+    write_latency_ms: 10.00
+    throughput_mb_s: 150.0
+    capacity_gb: 200.0
+    cost_per_gb_month: 0.025
+
+simulation:
+  num_units: 60
+  unit_size_gb: 2.0
+  unit_type: "extent" # "extent" or "partition"
+  steps: 200
+  ops_per_step: 250
+  io_size_kb: 16.0
+
+safety:
+  hysteresis_margin: 0.10
+  max_migrations_per_step: 4
+  cooldown_steps: 5
+  fallback_mae_threshold: 0.35
+
+api:
+  control_token: "dev-controller-token"
+
+postgres:
+  host: "localhost"
+  port: 5432
+  dbname: "storage_ctrl"
+  user: "ctrl_agent"
+  password: "ctrl_agent_password"
+  dry_run: true
+  lock_timeout_ms: 500
